@@ -156,6 +156,11 @@ main {
     cursor: pointer;
     margin-bottom: 20px;
     width: 100%;
+    border: 0;
+    padding: 0;
+    background: #fff;
+    text-align: left;
+    font: inherit;
 }
 
 .image-item img {
@@ -168,6 +173,49 @@ main {
 .image-item:hover img {
     transform: scale(1.05);
     opacity: 0.8;
+}
+
+.image-item:focus-visible {
+    outline: 3px solid #D97742;
+    outline-offset: 4px;
+}
+
+.image-caption {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 16px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.88));
+    color: #fff;
+    text-transform: none;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.image-item:hover .image-caption,
+.image-item:focus-visible .image-caption {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.image-caption strong,
+.image-caption span {
+    display: block;
+}
+
+.image-caption strong {
+    font-size: 1.08em;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.image-caption span {
+    margin-top: 3px;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.87em;
 }
 
 .image-item.video-item::after {
@@ -425,4 +473,14 @@ main {
         font-size: 1.45em;
     }
     
+}
+
+@media only screen and (max-width: 480px) {
+    header { padding: 8px 0; }
+    .logo { margin-bottom: 4px; }
+    .logo-image { width: 44px; height: 44px; }
+    .name-logo { width: min(235px, calc(100vw - 82px)); height: auto; max-height: 62px; margin-left: 8px; object-fit: contain; }
+    .header-content > nav ul, nav ul { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 6px 13px; margin: 5px 10px; }
+    nav ul li a { font-size: 0.76em; }
+    main { margin: 0 16px; padding-top: 160px; }
 }

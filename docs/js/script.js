@@ -232,26 +232,44 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const img = document.createElement('img');
         img.src = item.src;
+        img.loading = 'lazy';
+        img.decoding = 'async';
         img.alt = /^(Photography|3dworks) \d+$/i.test(item.alt || '') ? item.title : (item.alt || item.title || 'Portfolio image');
         img.setAttribute('data-title', item.title || '');
         img.setAttribute('data-description', item.description || '');
         if (item.modelSrc) img.setAttribute('data-model-src', item.modelSrc);
 
         wrapper.appendChild(img);
+        const caption = document.createElement('span');
+        caption.className = 'image-caption';
+        const title = document.createElement('strong');
+        title.textContent = item.title || 'Portfolio work';
+        caption.appendChild(title);
+        if (item.description) {
+            const description = document.createElement('span');
+            description.textContent = item.description;
+            caption.appendChild(description);
+        }
+        wrapper.appendChild(caption);
         return wrapper;
     }
 
-    // Populate and Shuffle
-    images.forEach((item, index) => imageContainer.appendChild(createImageItem(item, index)));
-    
-    function shuffleArray(array) {
-        for (let i = array.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [array[i], array[j]] = [array[j], array[i]];
+    function randomSelection(items, count) {
+        const selection = [...items];
+        for (let index = selection.length - 1; index > 0; index -= 1) {
+            const randomIndex = Math.floor(Math.random() * (index + 1));
+            [selection[index], selection[randomIndex]] = [selection[randomIndex], selection[index]];
         }
-        return array;
+        return selection.slice(0, count);
     }
-    shuffleArray(Array.from(imageContainer.children)).forEach(item => imageContainer.appendChild(item));
+
+    function renderGallery(category) {
+        const selected = category === 'featured'
+            ? randomSelection(images, 8)
+            : images.filter((item) => category === 'all' || item.category === category);
+
+        imageContainer.replaceChildren(...selected.map((item) => createImageItem(item, images.indexOf(item))));
+    }
 
   // 4. Modal Elements
     const lightbox = document.getElementById('lightbox');
@@ -508,18 +526,10 @@ filterOptions.forEach(option => {
 });
 
 function filterImages(category) {
-    const items = document.querySelectorAll('.image-item');
-    items.forEach(item => {
-        const itemCat = item.getAttribute('data-category');
-        if (category === 'all' || itemCat === category) {
-            item.style.display = ''; // Returns to default (flex/block)
-        } else {
-            item.style.display = 'none';
-        }
-    });
+    renderGallery(category);
 }
 
     // Default state
-    filterImages('all');
+    filterImages('featured');
 });
 

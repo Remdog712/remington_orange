@@ -3,8 +3,7 @@
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta charset="UTF-8" />
-  <link rel="icon" href="favicon.png" type="image/png" sizes="96x96" />
-  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" href="RO_Logo.ico" sizes="any" />
   <title>Remington Orange Portfolio</title>
 
   <link rel="stylesheet" href="css/styles.css?v=20260921-2" />
@@ -123,7 +122,8 @@
   <main id="main-content">
     <h1 class="visually-hidden">Remington Orange Portfolio</h1>
     <nav class="filter-bar" aria-label="Filter portfolio items">
-      <button class="filter-option active" type="button" data-filter="all">All</button>
+      <button class="filter-option active" type="button" data-filter="featured">Featured</button>
+      <button class="filter-option" type="button" data-filter="all">All Work</button>
       <button class="filter-option" type="button" data-filter="3dworks">3D Works</button>
       <button class="filter-option" type="button" data-filter="photography">Photography</button>
       <button class="filter-option" type="button" data-filter="videos">Videos</button>
@@ -131,7 +131,7 @@
       <button class="filter-option" type="button" data-filter="3dmodels">3D Models</button>
     </nav>
 
-    <div class="image-collage" id="image-collage"></div>
+    <div class="image-collage" id="image-collage" aria-live="polite"></div>
   </main>
 
   <div id="lightbox">
